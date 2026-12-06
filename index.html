@@ -187,7 +187,7 @@ body.finished .card{animation:none}
         <input type="email" id="email" name="email" autocomplete="email" dir="ltr" style="text-align:right" placeholder="you@example.com"></div>
         <div class="fld step"><label for="city">עיר</label>
         <input type="text" id="city" name="city" autocomplete="address-level2" placeholder="תל אביב, חיפה…"></div>
-        <fieldset class="chips step"><legend>מה העסק שלך?</legend><div class="row">
+        <fieldset class="chips step"><legend>מה העסק שלך? <i aria-hidden="true" style="color:var(--err);font-style:normal">*</i></legend><div class="row">
           <label><input type="radio" name="type" value="עגלת קפה"><span>עגלת קפה</span></label>
           <label><input type="radio" name="type" value="בית קפה"><span>בית קפה</span></label>
           <label><input type="radio" name="type" value="חנות"><span>חנות</span></label>
@@ -304,7 +304,7 @@ body.finished .card{animation:none}
     if(inp.name==='phone'&&!rules.phone(v)){fail('נראה שחסרה ספרה בטלפון – בדקו שוב',inp);return false;}
     if(inp.name==='email'&&v&&!rules.email(v)){fail('משהו לא מסתדר באימייל, אפשר גם להשאיר ריק',inp);return false;}
     err.textContent='';return true;}
-  function go(d){if(d>0&&!validStep())return;var i=Math.max(0,Math.min(5,cur+d));if(i===cur)return;srcEl=d>0?nxt.parentNode:null;showStep(i,true);prog();}
+  function go(d){if(d>0&&!validStep())return;if(d>0&&cur===5&&!f.querySelector('.chips input:checked')){err.textContent='';requestAnimationFrame(function(){err.textContent='בחרו מה העסק שלכם';});return;}var i=Math.max(0,Math.min(5,cur+d));if(i===cur)return;srcEl=d>0?nxt.parentNode:null;showStep(i,true);prog();}
   nxt.addEventListener('click',function(){go(1);});back.addEventListener('click',function(){go(-1);});
   f.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'&&cur<5){e.preventDefault();go(1);}});
   showStep(0,false);sc.textContent='שאלה 1 מתוך 6';
@@ -343,7 +343,7 @@ body.finished .card{animation:none}
     var d={};['name','business','phone','email','city','website'].forEach(function(k){d[k]=(f.elements[k].value||'').trim();});
     var c=f.querySelector('.chips input:checked');d.type=c?c.value:'';
     if(!rules.name(d.name)){showStep(0);return fail('רגע, איך קוראים לך?',f.elements.name);}
-    if(!rules.phone(d.phone)){showStep(2);return fail('נראה שחסרה ספרה בטלפון – בדקו שוב',f.elements.phone);}
+    if(!rules.phone(d.phone)){showStep(2);return fail('נראה שחסרה ספרה בטלפון – בדקו שוב',f.elements.phone);}if(!d.type){showStep(5);return fail('בחרו מה העסק שלכם');}
     if(d.email&&!rules.email(d.email))return fail('משהו לא מסתדר באימייל, אפשר גם להשאיר ריק',f.elements.email);
     btn.disabled=true;btn.classList.add('loading');btn.textContent='שולחים…';
     if(window.google&&google.script&&google.script.run){
