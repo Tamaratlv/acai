@@ -64,7 +64,14 @@ input.hp{position:absolute!important;top:0;right:0;width:1px!important;height:1p
       <label><input type="radio" name="type" value="חנות אסאי"><span>חנות אסאי</span></label>
       <label><input type="radio" name="type" value="בית קפה / מסעדה"><span>בית קפה / מסעדה</span></label>
       <label><input type="radio" name="type" value="גלידריה / קינוחים"><span>גלידריה / קינוחים</span></label>
+      <label><input type="radio" name="type" value="חנות מיצים"><span>חנות מיצים</span></label>
       <label><input type="radio" name="type" value="אחר"><span>אחר</span></label>
+    </div></fieldset>
+
+    <fieldset><legend>האם כבר יש להם אסאי בעסק? <i>*</i></legend><div class="row" id="acai">
+      <label><input type="radio" name="acai" value="כן"><span>כן</span></label>
+      <label><input type="radio" name="acai" value="לא"><span>לא</span></label>
+      <label><input type="radio" name="acai" value="לא ידוע"><span>לא יודע/ת</span></label>
     </div></fieldset>
 
     <div class="fld hide" id="regionBox"><label for="region">אזור <i>*</i></label>
@@ -107,10 +114,11 @@ input.hp{position:absolute!important;top:0;right:0;width:1px!important;height:1p
   f.addEventListener('submit',function(e){
     e.preventDefault();$('msg').textContent='';
     var d={referrer:refVal(),business:$('business').value.trim(),type:typeVal(),region:typeVal()==='עגלת קפה'?$('region').value:'',
-      phone:$('phone').value.trim(),city:$('city').value.trim(),address:$('address').value.trim(),notes:$('notes').value.trim(),website:$('website').value};
+      acai:(f.querySelector('input[name=acai]:checked')||{}).value||'',phone:$('phone').value.trim(),city:$('city').value.trim(),address:$('address').value.trim(),notes:$('notes').value.trim(),website:$('website').value};
     if(!d.referrer)return fail('בחרו מי מפנה',f.querySelector('input[name=ref]'));
     if(!d.business)return fail('חסר שם העסק',$('business'));
     if(!d.type)return fail('בחרו סוג עסק',f.querySelector('input[name=type]'));
+    if(!d.acai)return fail('סמנו אם כבר יש להם אסאי',f.querySelector('input[name=acai]'));
     if(d.type==='עגלת קפה'&&!d.region)return fail('בחרו אזור',$('region'));
     if(d.phone.replace(/\D/g,'').length<9)return fail('בדקו את מספר הטלפון',$('phone'));
     if(!d.city)return fail('חסרה עיר',$('city'));
@@ -122,7 +130,7 @@ input.hp{position:absolute!important;top:0;right:0;width:1px!important;height:1p
       .then(function(x){return x.json();}).then(function(r){r&&r.ok?ok():fail(r&&r.error);}).catch(function(){fail();});
   });
   $('again').addEventListener('click',function(){['business','phone','city','address','notes'].forEach(function(k){$(k).value='';});
-    f.querySelectorAll('input[name=type]').forEach(function(x){x.checked=false;});$('region').value='';$('regionBox').classList.add('hide');
+    f.querySelectorAll('input[name=type],input[name=acai]').forEach(function(x){x.checked=false;});$('region').value='';$('regionBox').classList.add('hide');
     $('btn').disabled=false;$('btn').textContent='שליחת הליד';$('done').classList.add('hide');f.classList.remove('hide');$('business').focus();});
 })();
 </script>
