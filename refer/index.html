@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>הפניית ליד – אסאי</title>
+<style>
+@font-face{font-family:Almoni;src:url(../fonts/almoni.woff2) format('woff2');font-weight:100 549;font-display:swap}
+:root{--deep:#4b1f5e;--plum:#632b6f;--lav:#e8d9f0;--line:#b590c6;--yellow:#f2b829;--orange:#f08a24;--err:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Almoni,Arial,sans-serif;background:var(--lav);color:var(--deep);font-size:19px;line-height:1.4}
+.wrap{max-width:560px;margin:0 auto;padding:28px 18px 48px}
+h1{margin:0 0 4px;font-size:34px;line-height:1.1;color:var(--plum)}
+.sub{margin:0 0 22px;font-size:18px;opacity:.85}
+.card{background:#fff;border-radius:18px;padding:22px 20px;box-shadow:0 6px 24px rgba(75,31,94,.12)}
+.fld{margin-bottom:16px}
+label,legend{display:block;font-weight:700;margin-bottom:6px;font-size:18px}
+label i,legend i{color:var(--err);font-style:normal}
+input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;color:inherit;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--plum);box-shadow:0 0 0 3px rgba(99,43,111,.15)}
+textarea{min-height:88px;resize:vertical}
+fieldset{border:0;margin:0 0 16px;padding:0}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row label{margin:0;font-weight:400}
+.row input{position:absolute;opacity:0;pointer-events:none}
+.row span{display:inline-block;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;background:#fff;font-size:17px}
+.row input:checked+span{background:var(--plum);border-color:var(--plum);color:#fff}
+.row input:focus-visible+span{box-shadow:0 0 0 3px rgba(99,43,111,.3)}
+.hide{display:none}
+.opt{font-weight:400;opacity:.7;font-size:16px}
+button{width:100%;font:inherit;font-weight:700;font-size:21px;padding:13px;border:0;border-radius:14px;background:var(--orange);color:#fff;cursor:pointer;margin-top:6px}
+button:disabled{opacity:.6;cursor:default}
+.msg{color:var(--err);min-height:24px;margin-top:10px;font-size:17px}
+.done{text-align:center;padding:30px 10px}
+.done h2{color:var(--plum);font-size:30px;margin:0 0 8px}
+.done button{background:var(--plum);margin-top:18px}
+input.hp{position:absolute!important;top:0;right:0;width:1px!important;height:1px;padding:0;border:0;overflow:hidden;opacity:0;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>הפניית ליד לאסאי</h1>
+  <p class="sub">מכירים עסק שיכול למכור את האסאי שלנו? מלאו כאן והליד נכנס ישר לגיליון.</p>
+  <div class="card">
+  <form id="f" novalidate>
+    <fieldset><legend>מי מפנה? <i>*</i></legend><div class="row" id="refs">
+      <label><input type="radio" name="ref" value="מוסקיטו"><span>מוסקיטו</span></label>
+      <label><input type="radio" name="ref" value="איתמר"><span>איתמר</span></label>
+      <label><input type="radio" name="ref" value="אביה"><span>אביה</span></label>
+      <label><input type="radio" name="ref" value="קובי"><span>קובי</span></label>
+      <label><input type="radio" name="ref" value="אפרת"><span>אפרת</span></label>
+      <label><input type="radio" name="ref" value="__other"><span>אחר</span></label>
+    </div>
+    <input type="text" id="refOther" class="hide" placeholder="שם המפנה" style="margin-top:8px"></fieldset>
+
+    <div class="fld"><label for="business">שם העסק <i>*</i></label>
+    <input type="text" id="business" placeholder="למשל: עגלת הקפה של יוסי"></div>
+
+    <fieldset><legend>סוג העסק <i>*</i></legend><div class="row" id="types">
+      <label><input type="radio" name="type" value="עגלת קפה"><span>עגלת קפה</span></label>
+      <label><input type="radio" name="type" value="חנות אסאי"><span>חנות אסאי</span></label>
+      <label><input type="radio" name="type" value="בית קפה / מסעדה"><span>בית קפה / מסעדה</span></label>
+      <label><input type="radio" name="type" value="גלידריה / קינוחים"><span>גלידריה / קינוחים</span></label>
+      <label><input type="radio" name="type" value="אחר"><span>אחר</span></label>
+    </div></fieldset>
+
+    <div class="fld hide" id="regionBox"><label for="region">אזור <i>*</i></label>
+    <select id="region"><option value="">בחרו אזור</option>
+      <option>אילת והערבה</option><option>ים המלח</option><option>נגב</option><option>עוטף עזה</option>
+      <option>שפלה ודרום</option><option>ירושלים והסביבה</option><option>מרכז</option><option>שרון</option>
+      <option>חוף הכרמל ומנשה</option><option>חיפה והקריות</option><option>צפון</option>
+    </select></div>
+
+    <div class="fld"><label for="phone">טלפון <i>*</i></label>
+    <input type="tel" id="phone" inputmode="tel" dir="ltr" style="text-align:right" placeholder="050-0000000"></div>
+
+    <div class="fld"><label for="city">עיר <i>*</i></label>
+    <input type="text" id="city" placeholder="תל אביב, חיפה…"></div>
+
+    <div class="fld"><label for="address">כתובת <span class="opt">(לא חובה)</span></label>
+    <input type="text" id="address" placeholder="רחוב ומספר"></div>
+
+    <div class="fld"><label for="notes">הערות <span class="opt">(לא חובה)</span></label>
+    <textarea id="notes" placeholder="איש קשר, שעות, כבר מוכרים אסאי…"></textarea></div>
+
+    <input type="text" id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit" id="btn">שליחת הליד</button>
+    <div class="msg" id="msg" role="alert"></div>
+  </form>
+  <div class="done hide" id="done"><h2>הליד נשמר, תודה!</h2><p id="doneTxt"></p><button type="button" id="again">להפניית ליד נוסף</button></div>
+  </div>
+</div>
+<script>
+(function(){
+  var ENDPOINT='https://script.google.com/macros/s/AKfycbypePrCPuoB5CBM1vEVugI6QJDk01AoZpDaeWtEBETQmUeAYwMRkydjw1rd9-O4o3dm/exec', PREVIEW=false;
+  var f=document.getElementById('f'),$=function(id){return document.getElementById(id);};
+  var saved=localStorage.getItem('acaiRef')||'';
+  function refVal(){var c=f.querySelector('input[name=ref]:checked');if(!c)return '';return c.value==='__other'?$('refOther').value.trim():c.value;}
+  function typeVal(){var c=f.querySelector('input[name=type]:checked');return c?c.value:'';}
+  if(saved){var m=f.querySelector('input[name=ref][value="'+saved+'"]');if(m)m.checked=true;else{f.querySelector('input[value=__other]').checked=true;$('refOther').value=saved;$('refOther').classList.remove('hide');}}
+  $('refs').addEventListener('change',function(){$('refOther').classList.toggle('hide',refVal()!==''&&f.querySelector('input[name=ref]:checked').value!=='__other');if(f.querySelector('input[name=ref]:checked').value==='__other')$('refOther').focus();});
+  $('types').addEventListener('change',function(){$('regionBox').classList.toggle('hide',typeVal()!=='עגלת קפה');});
+  function fail(t,el){$('msg').textContent=t||'משהו השתבש בשליחה, נסו שוב';if(el)el.focus();$('btn').disabled=false;$('btn').textContent='שליחת הליד';}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();$('msg').textContent='';
+    var d={referrer:refVal(),business:$('business').value.trim(),type:typeVal(),region:typeVal()==='עגלת קפה'?$('region').value:'',
+      phone:$('phone').value.trim(),city:$('city').value.trim(),address:$('address').value.trim(),notes:$('notes').value.trim(),website:$('website').value};
+    if(!d.referrer)return fail('בחרו מי מפנה',f.querySelector('input[name=ref]'));
+    if(!d.business)return fail('חסר שם העסק',$('business'));
+    if(!d.type)return fail('בחרו סוג עסק',f.querySelector('input[name=type]'));
+    if(d.type==='עגלת קפה'&&!d.region)return fail('בחרו אזור',$('region'));
+    if(d.phone.replace(/\D/g,'').length<9)return fail('בדקו את מספר הטלפון',$('phone'));
+    if(!d.city)return fail('חסרה עיר',$('city'));
+    localStorage.setItem('acaiRef',d.referrer);
+    $('btn').disabled=true;$('btn').textContent='שולחים…';
+    function ok(){f.classList.add('hide');$('done').classList.remove('hide');$('doneTxt').textContent=d.business+' נוסף לגיליון בצבע כתום.';}
+    if(PREVIEW)return setTimeout(ok,500);
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+      .then(function(x){return x.json();}).then(function(r){r&&r.ok?ok():fail(r&&r.error);}).catch(function(){fail();});
+  });
+  $('again').addEventListener('click',function(){['business','phone','city','address','notes'].forEach(function(k){$(k).value='';});
+    f.querySelectorAll('input[name=type]').forEach(function(x){x.checked=false;});$('region').value='';$('regionBox').classList.add('hide');
+    $('btn').disabled=false;$('btn').textContent='שליחת הליד';$('done').classList.add('hide');f.classList.remove('hide');$('business').focus();});
+})();
+</script>
+</body>
+</html>
