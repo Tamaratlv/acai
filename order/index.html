@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; connect-src https://business.tamaratlv.co.il https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>האסאי של תמרה – הזמנה ראשונה</title>
 <style>
-@font-face{font-family:Almoni;src:url(../fonts/almoni.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Almoni;src:url(almoni-r.woff2) format('woff2');font-weight:100 549;font-display:swap}
+@font-face{font-family:Almoni;src:url(almoni-b.woff2) format('woff2');font-weight:550 900;font-display:swap}
 :root{--deep:#4b1f5e;--plum:#632b6f;--lav:#e8d9f0;--lav2:#f3eaf7;--line:#b590c6;--yellow:#f2b829;--err:#c0392b}
 *{box-sizing:border-box}
 body{margin:0;font-family:Almoni,Arial,sans-serif;background:var(--lav);color:var(--deep);font-size:18px;line-height:1.4}
@@ -29,7 +30,7 @@ h2{margin:0 0 12px;font-size:22px;color:var(--plum)}
 .qty output{min-width:30px;text-align:center;font-size:22px;font-weight:800}
 .sum{font-size:17px}
 .sum div{display:flex;justify-content:space-between;padding:4px 0}
-.sum .free{color:#1f7a3a;font-weight:700}
+.sum .sub{border-top:2px solid var(--lav2);margin-top:6px;padding-top:8px;font-weight:700}.sum .free{color:#1f7a3a;font-weight:700}
 .sum .tot{border-top:2px solid var(--lav2);margin-top:6px;padding-top:8px;font-size:22px;font-weight:800}
 .note{font-size:14px;color:#6d4f7a;margin-top:6px}
 .fld{margin-bottom:12px}
@@ -61,22 +62,24 @@ input[aria-invalid=true]{border-color:var(--err);background:#fdf0ef}
       <div class="prod">
         <img src="../business/bucket.webp" alt="" width="84" height="84">
         <div><b>אסאי 3.6 ליטר</b><small><span class="pr">400 ₪ לקרטון</span> גורם אריזה: 4</small></div>
-        <div class="qty" data-k="tub"><button type="button" data-d="-1" aria-label="פחות קרטונים של אסאי 3.6 ליטר">−</button><output id="q-tub" aria-live="polite">0</output><button type="button" data-d="1" aria-label="עוד קרטון של אסאי 3.6 ליטר">+</button></div>
+        <div class="qty" data-k="tub"><button type="button" data-d="-1" aria-label="פחות קרטונים של אסאי 3.6 ליטר">-</button><output id="q-tub" aria-live="polite">0</output><button type="button" data-d="1" aria-label="עוד קרטון של אסאי 3.6 ליטר">+</button></div>
       </div>
       <div class="prod">
         <img src="../business/pint3.webp" alt="" width="84" height="84">
         <div><b>פיינט אסאי</b><small><span class="pr">135 ₪ לקרטון</span> גורם אריזה: 6</small></div>
-        <div class="qty" data-k="pint"><button type="button" data-d="-1" aria-label="פחות קרטונים של פיינט אסאי">−</button><output id="q-pint" aria-live="polite">0</output><button type="button" data-d="1" aria-label="עוד קרטון של פיינט אסאי">+</button></div>
+        <div class="qty" data-k="pint"><button type="button" data-d="-1" aria-label="פחות קרטונים של פיינט אסאי">-</button><output id="q-pint" aria-live="polite">0</output><button type="button" data-d="1" aria-label="עוד קרטון של פיינט אסאי">+</button></div>
       </div>
     </section>
 
     <section class="card sum" aria-labelledby="h-s">
       <h2 id="h-s">הצעת המחיר שלכם</h2>
-      <div><span id="l-tub">אסאי 3.6 ליטר × 0 קרטונים</span><span id="s-tub">0 ₪</span></div>
-      <div><span id="l-pint">פיינט אסאי × 0 קרטונים</span><span id="s-pint">0 ₪</span></div>
+      <div><span id="l-tub">אסאי 3.6 ליטר: 0 קרטונים</span><span id="s-tub">0 ₪</span></div>
+      <div><span id="l-pint">פיינט אסאי: 0 קרטונים</span><span id="s-pint">0 ₪</span></div>
       <div class="free"><span>משלוח</span><span>חינם</span></div>
-      <div class="tot"><span>סה״כ לפני מע״מ</span><span id="tot">0 ₪</span></div>
-      <p class="note">המחירים לפני מע״מ. מההזמנה השנייה: מינימום הזמנה 1,200 ₪, משלוח חינם.</p>
+      <div class="sub"><span>סה"כ לפני מע"מ</span><span id="tot">0 ₪</span></div>
+      <div><span>מע"מ 18%</span><span id="vat-s">0 ₪</span></div>
+      <div class="tot"><span>סה"כ כולל מע"מ</span><span id="tot-v">0 ₪</span></div>
+      <p class="note">מההזמנה השנייה: מינימום הזמנה 1,200 ₪, משלוח חינם.</p>
     </section>
 
     <section class="card" aria-labelledby="h-d">
@@ -86,6 +89,7 @@ input[aria-invalid=true]{border-color:var(--err);background:#fdf0ef}
       <div class="fld"><label for="vat">ח.פ / מספר עוסק מורשה <i aria-hidden="true">*</i></label><input type="text" id="vat" name="vat" inputmode="numeric" dir="ltr" style="text-align:right" maxlength="12" required></div>
       <div class="fld"><label for="name">איש קשר <i aria-hidden="true">*</i></label><input type="text" id="name" name="name" autocomplete="name" maxlength="80" required></div>
       <div class="fld"><label for="phone">טלפון <i aria-hidden="true">*</i></label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" style="text-align:right" maxlength="20" required></div>
+      <div class="fld"><label for="email">מייל (נשלח אליו את הצעת המחיר) <i aria-hidden="true">*</i></label><input type="email" id="email" name="email" autocomplete="email" inputmode="email" dir="ltr" style="text-align:right" maxlength="120" required></div>
       <div class="fld"><label for="city">עיר <i aria-hidden="true">*</i></label><input type="text" id="city" name="city" autocomplete="address-level2" maxlength="60" required></div>
       <div class="fld"><label for="address">כתובת למשלוח <i aria-hidden="true">*</i></label><input type="text" id="address" name="address" autocomplete="street-address" maxlength="120" required></div>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -105,6 +109,7 @@ input[aria-invalid=true]{border-color:var(--err);background:#fdf0ef}
 <script>
 (function(){
   'use strict';
+  var B44='https://business.tamaratlv.co.il/api/apps/6a0894ec92c1afbfecb366be/functions/campaignRegistration';
   var ENDPOINT='https://script.google.com/macros/s/AKfycbwTp5VJP7cMUxg4rPXqlbgYSiwg1_2rxRIXakWfyyNbvhPGIt4eN7dR3T56Cac3kr_B5w/exec';
   var P={tub:{name:'אסאי 3.6 ליטר',price:400,pack:4},pint:{name:'פיינט אסאי',price:135,pack:6}};
   var q={tub:0,pint:0},MAX=50;
@@ -114,9 +119,11 @@ input[aria-invalid=true]{border-color:var(--err);background:#fdf0ef}
     var t=0;
     Object.keys(P).forEach(function(k){var s=q[k]*P[k].price;t+=s;
       document.getElementById('q-'+k).textContent=String(q[k]);
-      document.getElementById('l-'+k).textContent=P[k].name+' × '+q[k]+' קרטונים';
+      document.getElementById('l-'+k).textContent=P[k].name+': '+q[k]+' קרטונים';
       document.getElementById('s-'+k).textContent=fmt(s);});
     document.getElementById('tot').textContent=fmt(t);
+    document.getElementById('vat-s').textContent=fmt(Math.round(t*0.18));
+    document.getElementById('tot-v').textContent=fmt(t+Math.round(t*0.18));
     return t;
   }
   [].forEach.call(document.querySelectorAll('.qty'),function(box){
@@ -135,21 +142,24 @@ input[aria-invalid=true]{border-color:var(--err);background:#fdf0ef}
     if(!/^\d{8,9}$/.test(val('vat').replace(/[\s-]/g,'')))return bad('ח.פ / עוסק מורשה: 9 ספרות','vat');
     if(val('name').length<2)return bad('מי איש הקשר?','name');
     if(val('phone').replace(/\D/g,'').length<9)return bad('נראה שחסרה ספרה בטלפון','phone');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email')))return bad('בדקו את כתובת המייל','email');
     if(val('city').length<2)return bad('באיזו עיר?','city');
     if(val('address').length<2)return bad('לאן לשלוח?','address');
     if(!document.getElementById('ok').checked)return bad('סמנו שאתם מאשרים את הצעת המחיר');
-    var items=Object.keys(P).filter(function(k){return q[k]>0;}).map(function(k){return P[k].name+' '+q[k]+' קרטונים ('+(q[k]*P[k].pack)+' יח׳) = '+(q[k]*P[k].price)+' ₪';});
-    var d={name:val('name'),business:val('business'),phone:val('phone'),email:'',
+    var items=Object.keys(P).filter(function(k){return q[k]>0;}).map(function(k){return P[k].name+' '+q[k]+' קרטונים ('+(q[k]*P[k].pack)+' יח\') = '+(q[k]*P[k].price)+' ₪';});
+    var d={name:val('name'),business:val('business'),phone:val('phone'),email:val('email'),
       city:val('city')+' | כתובת: '+val('address'),
-      type:'הזמנה ראשונה: '+items.join(' + ')+' | סה״כ '+tot+' ₪ לפני מע״מ | משלוח חינם | חשבונית על שם: '+val('inv')+' | ח.פ/ע.מ: '+val('vat').replace(/[\s-]/g,'')+' | לקחת תשלום מהלקוח',
+      type:'הזמנה ראשונה: '+items.join(' + ')+' | סה"כ '+tot+' ₪ לפני מע"מ, '+(tot+Math.round(tot*0.18))+' ₪ כולל מע"מ | משלוח חינם | חשבונית על שם: '+val('inv')+' | ח.פ/ע.מ: '+val('vat').replace(/[\s-]/g,'')+' | לקחת תשלום מהלקוח',
       website:val('website')};
     go.disabled=true;go.textContent='שולחים…';
     var done=function(){f.style.display='none';var s=document.getElementById('done');s.style.display='block';s.focus();window.scrollTo(0,0);};
     if(/*PREVIEW*/false){setTimeout(done,600);return;}
-    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
-      .then(function(r){return r.json();})
-      .then(function(r){if(r&&r.ok)done();else throw 0;})
-      .catch(function(){go.disabled=false;go.textContent='אישור הזמנה';bad('משהו נתקע. נסו שוב בעוד רגע');});
+    var b={action:'acaiSupplierOrder',business:val('business'),invoice_name:val('inv'),vat_id:val('vat'),name:val('name'),phone:val('phone'),email:val('email'),city:val('city'),address:val('address'),qty:{tub:q.tub,pint:q.pint},website:val('website')};
+    var post=function(url,body){return fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json();}).then(function(r){return !!(r&&r.ok);}).catch(function(){return false;});};
+    Promise.all([post(B44,b),post(ENDPOINT,d)]).then(function(r){
+      if(r[0]||r[1])done();
+      else{go.disabled=false;go.textContent='אישור הזמנה';bad('משהו נתקע. נסו שוב בעוד רגע');}
+    });
   });
   render();
 })();
