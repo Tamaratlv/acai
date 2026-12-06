@@ -191,8 +191,13 @@ body.finished .card{animation:none}
           <label><input type="radio" name="type" value="עגלת קפה"><span>עגלת קפה</span></label>
           <label><input type="radio" name="type" value="בית קפה"><span>בית קפה</span></label>
           <label><input type="radio" name="type" value="חנות"><span>חנות</span></label>
+          <label><input type="radio" name="type" value="חנות מיצים"><span>חנות מיצים</span></label>
           <label><input type="radio" name="type" value="מסעדה"><span>מסעדה</span></label>
           <label><input type="radio" name="type" value="אני בריא על אסאי"><span>אני בריא על אסאי</span></label>
+        </div></fieldset>
+        <fieldset class="chips step"><legend>האם כבר יש לכם אסאי בעסק? <i aria-hidden="true" style="color:var(--err);font-style:normal">*</i></legend><div class="row">
+          <label><input type="radio" name="acai" value="כן"><span>כן</span></label>
+          <label><input type="radio" name="acai" value="לא"><span>לא</span></label>
         </div></fieldset>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         
@@ -224,7 +229,7 @@ body.finished .card{animation:none}
   svgs.forEach(function(s){s.querySelectorAll('.ink').forEach(function(p){var L=p.getTotalLength();p._L=L;p.style.strokeDasharray=L+' '+L;p.style.strokeDashoffset=L;});
     s.querySelectorAll('.tint').forEach(function(x){x.style.setProperty('--o',x.getAttribute('opacity')||.6);x.removeAttribute('opacity');});});
   function start(){if(started)return;started=true;document.body.classList.add('go');if(innerWidth<900)scrollTo(0,0);setTimeout(pump,RM?0:450);}
-  function empty(){var e=true;['name','business','phone','email','city'].forEach(function(k){if(f.elements[k].value.trim())e=false;});return e&&!f.querySelector('.chips input:checked');}
+  function empty(){var e=true;['name','business','phone','email','city'].forEach(function(k){if(f.elements[k].value.trim())e=false;});return e&&!f.querySelector('input[name=type]:checked');}
   function setLevel(n){want=n>0?n:-1;if(want>=0)start();if(started)pump();}
   function vis(s){return s.getBoundingClientRect().width>0;}
   function groups(s,l){return [].slice.call(s.querySelectorAll('.pl[data-l="'+l+'"]'));}
@@ -289,32 +294,32 @@ body.finished .card{animation:none}
     an.onfinish=function(){d.remove();tgt.animate([{filter:'drop-shadow(0 0 0 rgba(242,184,41,0))',transform:'scale(1)'},{filter:'drop-shadow(0 0 22px rgba(242,184,41,.9))',transform:'scale(1.06)'},{filter:'drop-shadow(0 0 0 rgba(242,184,41,0))',transform:'scale(1)'}],{duration:600,easing:'ease-out'});};
   }
   function prog(){
-    var n=cur+(cur===5&&f.querySelector('.chips input:checked')?1:0),p=Math.round(n/6*100);
+    var n=cur+(cur===6&&f.querySelector('input[name=acai]:checked')?1:0),p=Math.round(n/7*100);
     bar.style.width=p+'%';
     setLevel(n);
     if(n>lastN&&started)reward(n,srcEl);lastN=n;
-    pt.textContent=p===0?'':p<50?'יאללה, התחלנו':p<100?'עוד קצת וזה אצלכם':'מוכנים! לחצו למטה';sc.textContent='שאלה '+(cur+1)+' מתוך 6';
+    pt.textContent=p===0?'':p<50?'יאללה, התחלנו':p<100?'עוד קצת וזה אצלכם':'מוכנים! לחצו למטה';sc.textContent='שאלה '+(cur+1)+' מתוך 7';
   }
   var steps=[].slice.call(f.querySelectorAll('.step')),cur=0,back=document.getElementById('back'),nxt=document.getElementById('next');
   function showStep(i,focus){steps.forEach(function(s,k){s.classList.toggle('cur',k===i);});cur=i;back.hidden=i===0;
-    f.classList.toggle('last',i===5&&!!f.querySelector('.chips input:checked'));
-    var inp=steps[i].querySelector('input[type=text],input[type=tel],input[type=email]');if(focus&&inp)inp.focus({preventScroll:true});else if(focus&&i===5)steps[i].querySelector('input').focus({preventScroll:true});}
+    f.classList.toggle('last',i===6&&!!f.querySelector('input[name=acai]:checked'));
+    var inp=steps[i].querySelector('input[type=text],input[type=tel],input[type=email]');if(focus&&inp)inp.focus({preventScroll:true});else if(focus&&i>=5)steps[i].querySelector('input').focus({preventScroll:true});}
   function validStep(){var inp=steps[cur].querySelector('input[type=text],input[type=tel],input[type=email]');if(!inp)return true;var v=inp.value.trim();
     if(inp.name==='name'&&!rules.name(v)){fail('רגע, איך קוראים לך?',inp);return false;}
     if(inp.name==='phone'&&!rules.phone(v)){fail('נראה שחסרה ספרה בטלפון – בדקו שוב',inp);return false;}
     if(inp.name==='email'&&v&&!rules.email(v)){fail('משהו לא מסתדר באימייל, אפשר גם להשאיר ריק',inp);return false;}
     err.textContent='';return true;}
-  function go(d){if(d>0&&!validStep())return;if(d>0&&cur===5&&!f.querySelector('.chips input:checked')){err.textContent='';requestAnimationFrame(function(){err.textContent='בחרו מה העסק שלכם';});return;}var i=Math.max(0,Math.min(5,cur+d));if(i===cur)return;srcEl=d>0?nxt.parentNode:null;showStep(i,true);prog();}
+  function go(d){if(d>0&&!validStep())return;if(d>0&&cur===5&&!f.querySelector('input[name=type]:checked')){err.textContent='';requestAnimationFrame(function(){err.textContent='בחרו מה העסק שלכם';});return;}if(d>0&&cur===6&&!f.querySelector('input[name=acai]:checked')){err.textContent='';requestAnimationFrame(function(){err.textContent='האם כבר יש לכם אסאי?';});return;}var i=Math.max(0,Math.min(6,cur+d));if(i===cur)return;srcEl=d>0?nxt.parentNode:null;showStep(i,true);prog();}
   nxt.addEventListener('click',function(){go(1);});back.addEventListener('click',function(){go(-1);});
-  f.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'&&cur<5){e.preventDefault();go(1);}});
-  showStep(0,false);sc.textContent='שאלה 1 מתוך 6';
+  f.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'&&cur<6){e.preventDefault();go(1);}});
+  showStep(0,false);sc.textContent='שאלה 1 מתוך 7';
   f.addEventListener('focusin',function(){});
   f.addEventListener('input',function(e){
     var el=e.target;srcEl=el;var w=el.closest('.fld');
     if(w){w.classList.toggle('ok',okField(el));if(el.getAttribute('aria-invalid')==='true'&&okField(el)){el.removeAttribute('aria-invalid');err.textContent='';}}
   });
   f.querySelectorAll('.chips input').forEach(function(r){r.addEventListener('change',function(){
-    var s=r.nextElementSibling;if(!RM&&s.animate)s.animate([{transform:'scale(.9)'},{transform:'scale(1.12)'},{transform:'scale(1.06)'}],{duration:260});srcEl=r.nextElementSibling;f.classList.add('last');prog();});});
+    var s=r.nextElementSibling;if(!RM&&s.animate)s.animate([{transform:'scale(.9)'},{transform:'scale(1.12)'},{transform:'scale(1.06)'}],{duration:260});srcEl=r.nextElementSibling;err.textContent='';f.classList.toggle('last',cur===6&&!!f.querySelector('input[name=acai]:checked'));prog();});});
   function shake(el){if(RM)return;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');}
   function fail(m,el){
     btn.disabled=false;btn.classList.remove('loading');btn.textContent=LABEL;
@@ -341,9 +346,9 @@ body.finished .card{animation:none}
   f.addEventListener('submit',function(e){
     e.preventDefault();err.textContent='';
     var d={};['name','business','phone','email','city','website'].forEach(function(k){d[k]=(f.elements[k].value||'').trim();});
-    var c=f.querySelector('.chips input:checked');d.type=c?c.value:'';
+    var c=f.querySelector('input[name=type]:checked');d.type=c?c.value:'';var ha=f.querySelector('input[name=acai]:checked');d.hasAcai=ha?ha.value:'';
     if(!rules.name(d.name)){showStep(0);return fail('רגע, איך קוראים לך?',f.elements.name);}
-    if(!rules.phone(d.phone)){showStep(2);return fail('נראה שחסרה ספרה בטלפון – בדקו שוב',f.elements.phone);}if(!d.type){showStep(5);return fail('בחרו מה העסק שלכם');}
+    if(!rules.phone(d.phone)){showStep(2);return fail('נראה שחסרה ספרה בטלפון – בדקו שוב',f.elements.phone);}if(!d.type){showStep(5);return fail('בחרו מה העסק שלכם');}if(!d.hasAcai){showStep(6);return fail('האם כבר יש לכם אסאי?');}d.type+=' | יש אסאי: '+d.hasAcai;
     if(d.email&&!rules.email(d.email))return fail('משהו לא מסתדר באימייל, אפשר גם להשאיר ריק',f.elements.email);
     btn.disabled=true;btn.classList.add('loading');btn.textContent='שולחים…';
     if(window.google&&google.script&&google.script.run){
