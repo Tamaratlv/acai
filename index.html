@@ -377,5 +377,6 @@ body.finished .card{animation:none}
   new MutationObserver(function(){requestAnimationFrame(fit);}).observe(document.getElementById('thanks'),{attributes:true});new MutationObserver(function(){requestAnimationFrame(fit);setTimeout(fit,500);}).observe(document.body,{attributes:true,attributeFilter:['class']});
 })();
 </script>
+<script>(function(){var v=document.querySelector("video.reel");if(!v)return;function f(){v.playbackRate=0.75;}f();v.addEventListener("loadedmetadata",f);v.addEventListener("play",f);})();</script>
 </body>
 </html>
