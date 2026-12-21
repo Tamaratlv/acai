@@ -174,7 +174,7 @@ body.finished .card{animation:none}
 .more-t i{flex:none;position:relative;width:38px;height:38px;border-radius:50%;background:var(--plum);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
 .more-t i:before,.more-t i:after{content:"";position:absolute;left:50%;top:50%;width:16px;height:3px;margin:-1.5px 0 0 -8px;background:#fff;border-radius:2px}
 .more-t i:after{transform:rotate(90deg)}
-.more.open .more-t i{transform:rotate(135deg)}
+.more-t i:after{transition:transform .3s ease}.more.open .more-t i:after{transform:rotate(0deg)}
 .more-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
 .more.open .more-b{grid-template-rows:1fr}
 .more-b>div{overflow:hidden}
