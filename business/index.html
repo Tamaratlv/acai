@@ -168,6 +168,22 @@ body.finished .card{animation:none}
 .biz+.foot{margin-top:16px}.biz+.foot .wa{font-size:20px;font-weight:700;padding:12px 24px}@media(max-width:899px){.biz+.foot .wa{font-size:16.5px!important;padding:11px 16px!important}}.small{position:relative;z-index:1;text-align:center;font-size:17px;font-weight:700;color:#fff;margin:16px auto 0;background:var(--deep);border-radius:14px;padding:8px 16px;width:max-content;max-width:100%}
 @media(min-width:900px){.sec{flex-direction:column;justify-content:center}}
 @media(max-width:899px){.prod img{height:120px}.prod h3{font-size:18px}.pr b{font-size:25px}.ct{font-size:13px}.first b{font-size:21px}}
+.more{position:relative;z-index:1;max-width:580px;margin:18px auto 0;background:rgba(255,255,255,.94);border-radius:22px;box-shadow:0 10px 30px rgba(75,31,94,.15);text-align:center;overflow:hidden}
+.more-t{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 18px;font-size:20px;font-weight:800;color:var(--deep);text-align:right}
+.more-t:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px;border-radius:22px}
+.more-t i{flex:none;position:relative;width:38px;height:38px;border-radius:50%;background:var(--plum);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.more-t i:before,.more-t i:after{content:"";position:absolute;left:50%;top:50%;width:16px;height:3px;margin:-1.5px 0 0 -8px;background:#fff;border-radius:2px}
+.more-t i:after{transform:rotate(90deg)}
+.more.open .more-t i{transform:rotate(135deg)}
+.more-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.more.open .more-b{grid-template-rows:1fr}
+.more-b>div{overflow:hidden}
+.more-b p{font-size:17px;margin:0 18px 8px}
+.more-b ul{list-style:none;margin:0;padding:0 14px 16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.more-b li{background:var(--lav2);border-radius:14px;padding:7px 12px;font-size:16px;font-weight:600;color:var(--deep)}
+.more-b li b{font-weight:800;letter-spacing:.3px}
+@media(min-width:900px){.sec{overflow-y:auto;justify-content:flex-start}.sec .wrap{margin:auto 0}}
+@media(max-width:899px){.more-t{font-size:18px;padding:12px 14px}.more-b li{font-size:15px}}
 </style>
 </head>
 <body>
@@ -197,6 +213,19 @@ body.finished .card{animation:none}
       </div>
     </div>
     <div class="foot"><a class="wa" href="https://wa.me/972538247255?text=%D7%94%D7%99%D7%99%20%D7%90%D7%A4%D7%A8%D7%AA%2C%20%D7%9B%D7%90%D7%9F%20%28%D7%A9%D7%9D%29%20%D7%9E%28%D7%A9%D7%9D%20%D7%94%D7%A2%D7%A1%D7%A7%29%20%D7%91%28%D7%A2%D7%99%D7%A8%29.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%90%D7%A1%D7%90%D7%99." target="_blank" rel="noopener"><span>לשיחת וואטסאפ איתנו וקבלת פרטים</span></a></div>
+    <div class="more" id="more">
+      <button class="more-t" type="button" aria-expanded="false" aria-controls="more-b"><span>בא לכם עוד מוצרים של תמרה? מדהים!</span><i aria-hidden="true"></i></button>
+      <div class="more-b" id="more-b"><div>
+        <p>אנחנו מספקים גם:</p>
+        <ul>
+          <li>ארטיקים</li>
+          <li>גלידות</li>
+          <li>מיני גלידות</li>
+          <li>גלידות חלבון: <b><bdi>PRO CREAM</bdi></b>, <b><bdi>TURBO</bdi></b></li>
+          <li><b><bdi>GIO</bdi></b> פירות יער קפואים מצופים בשוקולדים</li>
+        </ul>
+      </div></div>
+    </div>
   </div>
 </section>
 </main>
@@ -210,7 +239,7 @@ body.finished .card{animation:none}
     var desk=innerWidth>=900,wrap=document.querySelector('.sec .wrap'),h=document.querySelector('.hero');
     [wrap].concat(hero.map(function(s){return document.querySelector(s);})).forEach(function(e){e.style.zoom=1;});
     if(!desk)return;
-    var avail=innerHeight-28,need=wrap.scrollHeight;
+    var mb=document.getElementById("more-b"),avail=innerHeight-28,need=wrap.scrollHeight-(mb?mb.offsetHeight:0);
     if(need>avail)wrap.style.zoom=(avail/need).toFixed(3);
     var tot=0;hero.forEach(function(s){var e=document.querySelector(s),cs=getComputedStyle(e);tot+=e.offsetHeight+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom);});
     var ha=innerHeight-60;if(tot>ha){var z=(ha/tot).toFixed(3);hero.forEach(function(s){document.querySelector(s).style.zoom=z;});}
@@ -221,5 +250,6 @@ body.finished .card{animation:none}
 })();
 </script>
 <script>(function(){var v=document.querySelector("video.reel");if(!v)return;function f(){v.playbackRate=0.75;}f();v.addEventListener("loadedmetadata",f);v.addEventListener("play",f);})();</script>
+<script>(function(){var m=document.getElementById("more"),b=m&&m.querySelector(".more-t");if(!b)return;b.addEventListener("click",function(){var o=m.classList.toggle("open");b.setAttribute("aria-expanded",o);if(o)setTimeout(function(){m.scrollIntoView({behavior:"smooth",block:"nearest"});},360);});})();</script>
 </body>
 </html>
